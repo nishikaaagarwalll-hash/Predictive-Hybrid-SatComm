@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Ansys AEDT: keep the small .aedt design files, skip the big solver results
+*.aedtresults/
+*.aedt.lock
+*.lock
+*.asol
+*.auto
+*.semaphore
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

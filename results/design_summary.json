@@ -1,0 +1,157 @@
+{
+  "C_closed_form_linear_patch": {
+    "W_mm": 52.668166256687066,
+    "L_mm": 43.128071336020554,
+    "eps_eff": 2.057044585627075,
+    "delta_L_mm": 1.6609973995321377,
+    "G1_S": 0.0015724309996055816,
+    "G12_S": 0.0005065830349832852,
+    "Rin_edge_ohm": 240.49861697969587,
+    "probe_offset_from_edge_mm": 15.06443113149373,
+    "probe_offset_from_centre_mm": 6.499604536516547,
+    "lambda0_mm": 133.24109244444443,
+    "h_over_lambda0": 0.02382898505071799
+  },
+  "D_tl_model_linear_patch": {
+    "closed_form_S11_min_at_GHz": 2.2905,
+    "closed_form_S11_min_dB": -11.772183914146652,
+    "closed_form_freq_error_pct": 1.7999999999999998,
+    "tuned_L_mm": 44.13636533724199,
+    "tuned_probe_offset_from_edge_mm": 13.415960554953262,
+    "tuned_S11_at_f0_dB": -254.83119272649247,
+    "tuned_BW_S11_lt_-10dB_MHz": 59.0,
+    "probe_reactance_at_f0_ohm": 28.997220535931223
+  },
+  "E_cp_square_patch": {
+    "side_L_mm": 44.31359585127552,
+    "probe_offset_from_edge_mm": 14.912364229868741,
+    "probe_offset_from_centre_mm": 7.244433695769018,
+    "Q0_total_jackson": 26.354266468509202,
+    "Q0_total_tl_model": 30.29532278874112,
+    "radiation_efficiency_jackson": 0.8841306280792979,
+    "expected_BW_S11_lt_-10dB_MHz_jackson": 56.945238896831036,
+    "corner_cut_leg_mm": 6.1037470627967565,
+    "diagonal_mode_split_pct": 3.7944520337718495,
+    "expected_AR_lt_3dB_BW_MHz_rule_of_thumb": 29.881309765953315,
+    "linear_patch_Q0_tl_model": 25.869018226763323,
+    "linear_patch_Q0_jackson": 22.540039737516764,
+    "linear_expected_BW_S11_lt_-10dB_MHz_jackson": 66.58151527133633,
+    "_note": "Corner cut from dS/S = 1/(2Q0). HFSS: sweep 'cut' about +/-1.5 mm to minimise axial ratio at f0; the side L then needs a ~0.5 % trim because the cut raises the mean resonance."
+  },
+  "F_pattern": {
+    "linear_D_dBi_infinite_ground": 7.355130439680274,
+    "linear_HPBW_E_deg": 89.10000000000001,
+    "linear_HPBW_H_deg": 76.95,
+    "cp_D_dBi_infinite_ground": 7.228648590467273,
+    "cp_HPBW_E_deg": 88.74,
+    "cp_HPBW_H_deg": 80.37000000000002,
+    "assumed_radiation_efficiency": 0.8841306280792979,
+    "expected_element_gain_dBi_finite_ground": 5.993812947191655,
+    "gain_drop_at_FOV_edge_dB": -1.5467202992736673,
+    "_note": "Two-slot model ignores substrate surface waves and finite ground; HFSS typically gives 0.5-1 dB less gain and wider E-plane beam."
+  },
+  "A_link_budget": {
+    "Tsys_K": 459.61902581372294,
+    "element_gain_used_dBi": 5.993812947191655,
+    "doppler_max_kHz": 112.57788212937632,
+    "doppler_rate_note": "receiver must search +/- this Doppler; antenna bandwidth is irrelevant to it (kHz vs MHz)",
+    "cases": {
+      "S_2.25GHz|1000km|boresight": {
+        "fspl_dB": 159.4914335841106,
+        "eirp_dBW": 8.004112903831468,
+        "prx_dBW": -146.99350773308748,
+        "cn0_dBHz": 54.982512287922944,
+        "margin_dB": 24.982512287922944
+      },
+      "S_2.25GHz|1000km|FOV_edge_both_ends": {
+        "fspl_dB": 159.4914335841106,
+        "eirp_dBW": 6.4573926045578,
+        "prx_dBW": -150.0869483316348,
+        "cn0_dBHz": 51.889071689375626,
+        "margin_dB": 21.889071689375626
+      },
+      "S_2.25GHz|5000km|boresight": {
+        "fspl_dB": 173.470833670831,
+        "eirp_dBW": 8.004112903831468,
+        "prx_dBW": -160.9729078198079,
+        "cn0_dBHz": 41.00311220120254,
+        "margin_dB": 11.00311220120254
+      },
+      "S_2.25GHz|5000km|FOV_edge_both_ends": {
+        "fspl_dB": 173.470833670831,
+        "eirp_dBW": 6.4573926045578,
+        "prx_dBW": -164.0663484183552,
+        "cn0_dBHz": 37.90967160265522,
+        "margin_dB": 7.909671602655223
+      },
+      "X_8.2GHz|1000km|boresight": {
+        "fspl_dB": 170.72406026955773,
+        "eirp_dBW": 8.004112903831468,
+        "prx_dBW": -158.2261344185346,
+        "cn0_dBHz": 43.74988560247583,
+        "margin_dB": 13.749885602475828
+      },
+      "X_8.2GHz|1000km|FOV_edge_both_ends": {
+        "fspl_dB": 170.72406026955773,
+        "eirp_dBW": 6.4573926045578,
+        "prx_dBW": -161.31957501708192,
+        "cn0_dBHz": 40.65644500392851,
+        "margin_dB": 10.65644500392851
+      },
+      "X_8.2GHz|5000km|boresight": {
+        "fspl_dB": 184.7034603562781,
+        "eirp_dBW": 8.004112903831468,
+        "prx_dBW": -172.20553450525497,
+        "cn0_dBHz": 29.770485515755457,
+        "margin_dB": -0.22951448424454313
+      },
+      "X_8.2GHz|5000km|FOV_edge_both_ends": {
+        "fspl_dB": 184.7034603562781,
+        "eirp_dBW": 6.4573926045578,
+        "prx_dBW": -175.2989751038023,
+        "cn0_dBHz": 26.67704491720814,
+        "margin_dB": -3.322955082791861
+      }
+    }
+  },
+  "A_bandwidth_requirement": {
+    "beacon_signal_plus_doppler_kHz": 325.15576425875264,
+    "eps_r_tolerance_shift_MHz": 10.227272727272727,
+    "required_S11_lt_-10dB_BW_MHz": 40.90909090909091,
+    "_note": "Signal itself is < 0.5 MHz. Requirement is set by tolerance: +/-0.02 eps_r and etching shift f0 by ~10 MHz, so we ask for >= 40 MHz (1.8 %) with S11 < -10 dB centred on 2.25 GHz."
+  },
+  "B_G_aoa": {
+    "element_spacing_mm": 66.62054622222222,
+    "k_d_rad": 3.141592653589793,
+    "phase_law": "dphi_x = k d sin(theta) cos(phi) = pi*u ;  dphi_y = k d sin(theta) sin(phi) = pi*v  (d = lambda/2)",
+    "inverse": "u = dphi_x/(k d), v = dphi_y/(k d);  theta = asin(sqrt(u^2+v^2)), phi = atan2(v,u)",
+    "unambiguous_up_to_deg": 90.0,
+    "target_sigma_deg": 0.3333333333333333,
+    "required_sigma_dphi_per_pair_deg_at_FOV_edge": 1.2825498301618643,
+    "snapshots_M": 1000.0,
+    "worst_case_cn0_dBHz": 37.90967160265522,
+    "noise_sigma_dphi_deg_worst": 0.7288515006120384,
+    "cal_sigma_dphi_deg": 1.0,
+    "predicted_sigma_theta_deg_worst": 0.32160584547934573,
+    "meets_target": true,
+    "uncalibrated_example_sigma_theta_deg_with_8deg_phase_error": 2.0878026805291414,
+    "monte_carlo_rms_error_deg_boresight": 0.24931149004538827,
+    "monte_carlo_rms_error_deg_fov_edge": 0.3159574756236302
+  },
+  "H_acquisition_payoff": {
+    "cold_cone_3sigma_deg": 3.0,
+    "spots_cold": 1345758.5364713462,
+    "scan_time_cold_s": 2691.5170729426923,
+    "rf_cone_3sigma_deg": 0.9648175364380371,
+    "spots_rf": 139192.2358633686,
+    "scan_time_rf_s": 278.3844717267372,
+    "speed_up_factor": 9.668344847857359,
+    "_note": "Provisional: optical divergence/dwell are placeholders until step 2. The speed-up ratio (cone ratio squared) is what matters."
+  },
+  "HFSS_calibration_applied": {
+    "measured_dip_GHz": 2.13,
+    "scale_on_effective_length": 0.9466666666666667,
+    "L_linear_mm": 41.605252796638986,
+    "L_cp_mm": 41.77363613922752
+  }
+}

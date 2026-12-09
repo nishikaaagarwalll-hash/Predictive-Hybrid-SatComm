@@ -1,0 +1,9 @@
+{
+  "source": "DEMO (synthetic coupling model)",
+  "max_ideal_law_phase_deviation_deg_in_FOV": 4.793357617674939,
+  "rms_error_uncalibrated_deg": 0.9286084999376298,
+  "rms_error_calibrated_deg": 0.3242362172456061,
+  "p99_error_calibrated_deg": 1.029944487981287,
+  "target_1sigma_deg": 0.3333333333333333,
+  "note": "Calibrated error includes table-grid quantisation (2 deg x 5 deg grid); refine FF_hemi for a final run."
+}

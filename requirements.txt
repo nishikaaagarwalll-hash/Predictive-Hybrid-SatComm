@@ -1,0 +1,3 @@
+numpy
+matplotlib
+pyaedt  # only for hfss/ scripts (needs Ansys AEDT)

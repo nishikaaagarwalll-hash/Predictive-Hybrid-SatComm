@@ -1,0 +1,512 @@
+{
+  "nominal": [
+    {
+      "name": "RF only",
+      "tm": {
+        "generated": 5900,
+        "delivered": 7,
+        "latency_mean_s": 255.30141288284358,
+        "latency_p99_s": 589.5578055028166,
+        "latency_max_s": 589.5632056612621,
+        "deadline_miss_rate": 0.9996610169491525
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 8,
+        "latency_mean_s": 240.85613833240407,
+        "latency_p99_s": 578.0441183159336,
+        "latency_max_s": 589.332129097515,
+        "deadline_miss_rate": 1.0
+      },
+      "throughput_Mbps": 0.10857133171748674,
+      "aoi_mean_s": 294.71320874650394,
+      "aoi_max_s": 589.57,
+      "optical_share": 0.0,
+      "outage_share": 0.0,
+      "switches": 0,
+      "optical_fades": 0,
+      "dropped_chunks": 13027
+    },
+    {
+      "name": "Optical only",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.044543922747529836,
+        "latency_p99_s": 0.09003750007425596,
+        "latency_max_s": 4.479419923656053,
+        "deadline_miss_rate": 0.0086440677966102
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.05403099530809203,
+        "latency_p99_s": 0.10144990601582847,
+        "latency_max_s": 4.485845044582106,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.09434717019508604,
+      "aoi_max_s": 4.569999999999936,
+      "optical_share": 0.99265,
+      "outage_share": 0.00735,
+      "switches": 0,
+      "optical_fades": 1,
+      "dropped_chunks": 0
+    },
+    {
+      "name": "Threshold (step 4)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.024014823769427013,
+        "latency_p99_s": 0.052990578328490315,
+        "latency_max_s": 1.0293719730182147,
+        "deadline_miss_rate": 0.0011864406779661385
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.032666138978467645,
+        "latency_p99_s": 0.07053008854014481,
+        "latency_max_s": 1.035797093944268,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.07381731274470735,
+      "aoi_max_s": 1.1199999999999477,
+      "optical_share": 0.9984,
+      "outage_share": 0.0,
+      "switches": 2,
+      "optical_fades": 1,
+      "dropped_chunks": 0
+    },
+    {
+      "name": "Latency-aware (step 5)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.02080630598929084,
+        "latency_p99_s": 0.03221433394456426,
+        "latency_max_s": 0.11936488466301398,
+        "deadline_miss_rate": 0.0
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.03182275375325897,
+        "latency_p99_s": 0.07051824170790212,
+        "latency_max_s": 0.4857894496396966,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.0706086750173654,
+      "aoi_max_s": 0.20999999999997954,
+      "optical_share": 0.9992333333333333,
+      "outage_share": 0.0,
+      "switches": 0,
+      "optical_fades": 1,
+      "dropped_chunks": 0,
+      "tm_via_rf_share": 0.0008333333333333334,
+      "mean_opt_rate_Gbps": 1.020373953364246
+    },
+    {
+      "name": "Predictive (step 6)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.02073003374277712,
+        "latency_p99_s": 0.03217958710557241,
+        "latency_max_s": 0.03258953031240708,
+        "deadline_miss_rate": 0.0
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.03328886324307641,
+        "latency_p99_s": 0.09029831237539561,
+        "latency_max_s": 0.42059584591044086,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.07053239995253159,
+      "aoi_max_s": 0.12999999999999545,
+      "optical_share": 1.0,
+      "outage_share": 0.0,
+      "switches": 0,
+      "optical_fades": 0,
+      "dropped_chunks": 0,
+      "tm_via_rf_share": 0.0,
+      "mean_opt_rate_Gbps": 1.01416
+    },
+    {
+      "name": "Final (steps 5+6+7)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.02073003374277712,
+        "latency_p99_s": 0.03217958710557241,
+        "latency_max_s": 0.03258953031240708,
+        "deadline_miss_rate": 0.0
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.03328886324307641,
+        "latency_p99_s": 0.09029831237539561,
+        "latency_max_s": 0.42059584591044086,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.07053239995253159,
+      "aoi_max_s": 0.12999999999999545,
+      "optical_share": 1.0,
+      "outage_share": 0.0,
+      "switches": 0,
+      "optical_fades": 0,
+      "dropped_chunks": 0,
+      "tm_via_rf_share": 0.0,
+      "mean_opt_rate_Gbps": 1.01416
+    }
+  ],
+  "stressed": [
+    {
+      "name": "RF only",
+      "tm": {
+        "generated": 5900,
+        "delivered": 7,
+        "latency_mean_s": 255.30141288284358,
+        "latency_p99_s": 589.5578055028166,
+        "latency_max_s": 589.5632056612621,
+        "deadline_miss_rate": 0.9996610169491525
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 8,
+        "latency_mean_s": 240.85613833240407,
+        "latency_p99_s": 578.0441183159336,
+        "latency_max_s": 589.332129097515,
+        "deadline_miss_rate": 1.0
+      },
+      "throughput_Mbps": 0.10857133171748674,
+      "aoi_mean_s": 294.71320874650394,
+      "aoi_max_s": 589.57,
+      "optical_share": 0.0,
+      "outage_share": 0.0,
+      "switches": 0,
+      "optical_fades": 0,
+      "dropped_chunks": 13027
+    },
+    {
+      "name": "Optical only",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.2528841062959942,
+        "latency_p99_s": 8.608458047669309,
+        "latency_max_s": 13.367742207280344,
+        "deadline_miss_rate": 0.04372881355932201
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.2544974338522466,
+        "latency_p99_s": 8.4493700194872,
+        "latency_max_s": 13.353777623171652,
+        "deadline_miss_rate": 0.01813997563286851
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.3026950522907855,
+      "aoi_max_s": 13.45999999999998,
+      "optical_share": 0.96335,
+      "outage_share": 0.03665,
+      "switches": 0,
+      "optical_fades": 3,
+      "dropped_chunks": 0
+    },
+    {
+      "name": "Threshold (step 4)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.028904722216805817,
+        "latency_p99_s": 0.07038366198347235,
+        "latency_max_s": 1.8775839006817137,
+        "deadline_miss_rate": 0.005254237288135566
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.03792274381079267,
+        "latency_p99_s": 0.08287815973119565,
+        "latency_max_s": 1.923618760623583,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.07870739190127461,
+      "aoi_max_s": 1.9699999999999989,
+      "optical_share": 0.9936666666666667,
+      "outage_share": 0.0,
+      "switches": 6,
+      "optical_fades": 3,
+      "dropped_chunks": 0
+    },
+    {
+      "name": "Latency-aware (step 5)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.020992749211432262,
+        "latency_p99_s": 0.03234637193291519,
+        "latency_max_s": 0.11936488466301398,
+        "deadline_miss_rate": 0.0
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.03425137826575704,
+        "latency_p99_s": 0.07453908934041298,
+        "latency_max_s": 1.3736111163189832,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.070795125175848,
+      "aoi_max_s": 0.20999999999997954,
+      "optical_share": 0.9962166666666666,
+      "outage_share": 0.0,
+      "switches": 0,
+      "optical_fades": 3,
+      "dropped_chunks": 0,
+      "tm_via_rf_share": 0.003833333333333333,
+      "mean_opt_rate_Gbps": 1.0204356482023655
+    },
+    {
+      "name": "Predictive (step 6)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.02079105156354528,
+        "latency_p99_s": 0.03220738457683297,
+        "latency_max_s": 0.11936488466301398,
+        "deadline_miss_rate": 0.0
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.0338520225242811,
+        "latency_p99_s": 0.09329828944038597,
+        "latency_max_s": 0.7301682517326071,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.07059342000439864,
+      "aoi_max_s": 0.20999999999997954,
+      "optical_share": 0.9992333333333333,
+      "outage_share": 0.0,
+      "switches": 0,
+      "optical_fades": 1,
+      "dropped_chunks": 0,
+      "tm_via_rf_share": 0.0006666666666666666,
+      "mean_opt_rate_Gbps": 1.0137155152283417
+    },
+    {
+      "name": "Final (steps 5+6+7)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.02082495033977361,
+        "latency_p99_s": 0.0322212833124081,
+        "latency_max_s": 0.11936766441016289,
+        "deadline_miss_rate": 0.0
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.03408825160960582,
+        "latency_p99_s": 0.09560456912243087,
+        "latency_max_s": 0.8896282753704554,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.07062732003321366,
+      "aoi_max_s": 0.20999999999997954,
+      "optical_share": 0.99895,
+      "outage_share": 0.0,
+      "switches": 0,
+      "optical_fades": 1,
+      "dropped_chunks": 0,
+      "tm_via_rf_share": 0.001,
+      "mean_opt_rate_Gbps": 1.0138028263009493
+    }
+  ],
+  "harsh": [
+    {
+      "name": "RF only",
+      "tm": {
+        "generated": 5900,
+        "delivered": 7,
+        "latency_mean_s": 255.30141288284358,
+        "latency_p99_s": 589.5578055028166,
+        "latency_max_s": 589.5632056612621,
+        "deadline_miss_rate": 0.9996610169491525
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 8,
+        "latency_mean_s": 240.85613833240407,
+        "latency_p99_s": 578.0441183159336,
+        "latency_max_s": 589.332129097515,
+        "deadline_miss_rate": 1.0
+      },
+      "throughput_Mbps": 0.10857133171748674,
+      "aoi_mean_s": 294.71320874650394,
+      "aoi_max_s": 589.57,
+      "optical_share": 0.0,
+      "outage_share": 0.0,
+      "switches": 0,
+      "optical_fades": 0,
+      "dropped_chunks": 13027
+    },
+    {
+      "name": "Optical only",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.513016534798663,
+        "latency_p99_s": 10.359782833503058,
+        "latency_max_s": 13.367061169235342,
+        "deadline_miss_rate": 0.08728813559322035
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.4948161930248972,
+        "latency_p99_s": 10.217559604489374,
+        "latency_max_s": 13.310403329149864,
+        "deadline_miss_rate": 0.04210098822255315
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.5628370934115209,
+      "aoi_max_s": 13.460000000000008,
+      "optical_share": 0.9261333333333334,
+      "outage_share": 0.07386666666666666,
+      "switches": 0,
+      "optical_fades": 5,
+      "dropped_chunks": 0
+    },
+    {
+      "name": "Threshold (step 4)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.03426072876665258,
+        "latency_p99_s": 0.4898148562027651,
+        "latency_max_s": 1.8669027236493605,
+        "deadline_miss_rate": 0.010000000000000009
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.042545794410604326,
+        "latency_p99_s": 0.443977641729634,
+        "latency_max_s": 1.9002447445765256,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.08406359645404839,
+      "aoi_max_s": 1.9599999999999795,
+      "optical_share": 0.9882166666666666,
+      "outage_share": 0.0,
+      "switches": 10,
+      "optical_fades": 5,
+      "dropped_chunks": 0
+    },
+    {
+      "name": "Latency-aware (step 5)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.021343601474723906,
+        "latency_p99_s": 0.032499258024682835,
+        "latency_max_s": 0.15962395709487964,
+        "deadline_miss_rate": 0.0
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.03624071151719547,
+        "latency_p99_s": 0.08438964811225531,
+        "latency_max_s": 1.3402369612845746,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.07113921046832052,
+      "aoi_max_s": 0.25,
+      "optical_share": 0.9923833333333333,
+      "outage_share": 0.0,
+      "switches": 2,
+      "optical_fades": 5,
+      "dropped_chunks": 0,
+      "tm_via_rf_share": 0.0075,
+      "mean_opt_rate_Gbps": 1.0193557597030718
+    },
+    {
+      "name": "Predictive (step 6)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.021350381418427048,
+        "latency_p99_s": 0.032422814978742734,
+        "latency_max_s": 0.20074892075530215,
+        "deadline_miss_rate": 0.0
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.03662585289169414,
+        "latency_p99_s": 0.15998497550498522,
+        "latency_max_s": 1.619638421447462,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.07111378544670924,
+      "aoi_max_s": 0.2799999999999727,
+      "optical_share": 0.99695,
+      "outage_share": 0.0,
+      "switches": 1,
+      "optical_fades": 2,
+      "dropped_chunks": 0,
+      "tm_via_rf_share": 0.0055,
+      "mean_opt_rate_Gbps": 1.013671698680977
+    },
+    {
+      "name": "Final (steps 5+6+7)",
+      "tm": {
+        "generated": 5900,
+        "delivered": 5900,
+        "latency_mean_s": 0.020911392195598653,
+        "latency_p99_s": 0.0322768782548178,
+        "latency_max_s": 0.11936766441016289,
+        "deadline_miss_rate": 0.0
+      },
+      "bulk": {
+        "generated": 14774,
+        "delivered": 14774,
+        "latency_mean_s": 0.034991878645350714,
+        "latency_p99_s": 0.1220480454765223,
+        "latency_max_s": 0.9496291092946194,
+        "deadline_miss_rate": 0.0
+      },
+      "throughput_Mbps": 200.40882048848286,
+      "aoi_mean_s": 0.07071376510669194,
+      "aoi_max_s": 0.20999999999997954,
+      "optical_share": 0.9978166666666667,
+      "outage_share": 0.0,
+      "switches": 0,
+      "optical_fades": 2,
+      "dropped_chunks": 0,
+      "tm_via_rf_share": 0.0023333333333333335,
+      "mean_opt_rate_Gbps": 1.0137099333544906
+    }
+  ]
+}

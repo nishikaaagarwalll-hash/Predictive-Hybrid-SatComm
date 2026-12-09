@@ -1,0 +1,402 @@
+{
+ "_about": "Single source of truth for the Hybrid RF/Optical terminal project. Step 1 (RF beacon + AoA array) fills 'beacon_link', 'aoa', 'antenna'. Later steps (optical link budget, jitter, acquisition, controller) add their own sections and READ the values here instead of retyping them. Units are SI unless the key name says otherwise.",
+ "scenario": {
+  "_note": "LEO-LEO inter-satellite link geometry (no atmosphere). Ranges bracket a typical crosslink between two LEO sats at 500-800 km altitude.",
+  "range_min_m": 1000000.0,
+  "range_max_m": 5000000.0,
+  "orbit_altitude_m": 550000.0,
+  "relative_velocity_max_mps": 15000.0,
+  "_note_velocity": "15 km/s = head-on worst case (2 x 7.6 km/s). Sets the Doppler search range of the beacon receiver."
+ },
+ "beacon_link": {
+  "_note": "RF beacon used for detection + angle-of-arrival. Both terminals carry the same patch (tx) and 2x2 array (rx).",
+  "freq_center_hz": 2250000000.0,
+  "band_lo_hz": 2200000000.0,
+  "band_hi_hz": 2290000000.0,
+  "_note_band": "S-band 2200-2290 MHz (space operation / space research, space-to-space allowed). Chosen over X-band: with low-gain wide-beam antennas at both ends the path loss is ~11 dB lower at S-band, and AoA accuracy depends on d/lambda and SNR, not on frequency.",
+  "tx_power_w": 2.0,
+  "tx_line_loss_db": 1.0,
+  "rx_line_loss_db": 1.0,
+  "polarization": "RHCP",
+  "polarization_loss_db": 0.5,
+  "_note_pol": "Circular polarisation so the link survives any relative roll between the two satellites. CP-CP mismatch budgeted at 0.5 dB (axial ratio < 3 dB at both ends).",
+  "antenna_temp_k": 290.0,
+  "_note_temp": "Worst case: Earth limb/disc inside the beam. Deep-space background would be ~10-50 K.",
+  "rx_noise_figure_db": 2.0,
+  "coherent_integration_s": 0.001,
+  "aoa_observation_time_s": 1.0,
+  "required_cn0_dbhz": 30.0,
+  "required_margin_db": 3.0
+ },
+ "aoa": {
+  "_note": "RF-assisted optical acquisition. The AoA estimate replaces the coarse a-priori pointing knowledge as the centre and size of the optical spiral-scan cone.",
+  "fov_half_angle_deg": 30.0,
+  "cold_start_cone_3sigma_deg": 3.0,
+  "_note_cold": "Pointing uncertainty with only coarse attitude (sun sensor + magnetometer, ~0.5-1 deg/axis) plus TLE ephemeris error (~1-5 km over 1000 km = 0.06-0.3 deg). 3 deg (3-sigma) is a conservative cold-start value; later steps can sweep it.",
+  "target_cone_3sigma_deg": 1.0,
+  "element_spacing_lambda": 0.5,
+  "phase_cal_residual_deg": 1.0,
+  "_note_cal": "Residual 1-sigma error on each inter-element phase difference AFTER correcting with the HFSS embedded-element phase table (mutual coupling, phase-centre offsets). Uncalibrated it is typically 5-15 deg."
+ },
+ "substrate": {
+  "name": "Rogers RT/duroid 5880",
+  "eps_r": 2.2,
+  "tan_delta": 0.0009,
+  "height_m": 0.003175,
+  "copper_thickness_m": 3.5e-05,
+  "_note": "PTFE/glass microfibre: low loss, flight heritage, low outgassing. 125 mil (3.175 mm) chosen: the 62 mil (1.575 mm) board only gives ~30 MHz S11<-10 dB bandwidth and ~15 MHz axial-ratio bandwidth, less than the +/-10 MHz shift from eps_r tolerance. 125 mil gives ~60 MHz and ~30 MHz."
+ },
+ "feed": {
+  "type": "coax_probe",
+  "pin_radius_m": 0.000635,
+  "ground_clearance_radius_m": 0.00205,
+  "port_impedance_ohm": 50.0,
+  "_note": "SMA panel-mount probe from below the ground plane. Each array element gets its own probe and receiver channel (needed for AoA)."
+ },
+ "antenna": {
+  "_note": "Filled in by design/beacon_design.py. Edit inputs above, re-run the script, then run the HFSS scripts. Values in mm because that is what HFSS uses.",
+  "linear_patch_mm": {
+   "W": 52.67,
+   "L": 41.61,
+   "probe_offset_from_centre": 8.1,
+   "ground": 127.0,
+   "closed_form_L": 43.13,
+   "closed_form_probe_offset_from_centre": 6.5
+  },
+  "cp_patch_mm": {
+   "L": 42.0,
+   "corner_cut": 4.4,
+   "probe_offset_from_centre": 7.24,
+   "ground": 127.0
+  },
+  "array_mm": {
+   "spacing_x": 66.62,
+   "spacing_y": 66.62,
+   "ground": 148.0,
+   "element_order": "1:(-x,-y) 2:(+x,-y) 3:(-x,+y) 4:(+x,+y); all elements identical orientation (no sequential rotation: it would corrupt the AoA phases)"
+  },
+  "expected": {
+   "element_gain_dBi": 6.0,
+   "array_gain_if_summed_dBi": 11.5,
+   "S11_BW_MHz_linear": 59.0,
+   "HPBW_deg": 85.0,
+   "aoa_sigma_deg_worst": 0.322
+  }
+ },
+ "optical_placeholder": {
+  "_note": "PROVISIONAL values only used in step 1 to show the acquisition-time payoff. Step 2 (optical link budget) will replace them.",
+  "wavelength_m": 1.55e-06,
+  "beam_divergence_full_rad": 0.0001,
+  "scan_overlap_factor": 0.8,
+  "dwell_time_per_spot_s": 0.002
+ },
+ "hfss_calibration": {
+  "_note": "Measured HFSS results fed back into the design. beacon_design.py scales patch lengths with these. Set the dip to null to go back to the pure analytical design.",
+  "linear_patch_measured_dip_hz": 2130000000.0,
+  "source": "HFSS Student 2025 R2.4, linear patch L=44.14 mm, 2026-12-05",
+  "linear_patch_verified": {
+   "L_mm": 41.61,
+   "probe_offset_from_centre_mm": 8.1,
+   "date": "2026-12-06",
+   "S11_dip_hz": 2254000000.0,
+   "S11_dip_db": -45.6,
+   "S11_lt_-10dB_band_hz": [
+    2238000000.0,
+    2268000000.0
+   ],
+   "S11_BW_MHz": 30,
+   "peak_gain_dBi": 8.3,
+   "HPBW_deg_E_H": [
+    72,
+    73
+   ],
+   "gain_drop_at_30deg_dB": 2.5,
+   "front_to_back_dB": 21,
+   "_note": "Read off HFSS screenshots (Student 2025 R2.4). Gain plot variation not shown in legend; confirm it is the Lp=41.61 run. BW 30 MHz is below the 40 MHz target but still covers the +/-10 MHz tolerance shift. Gain is ~2 dB above the analytical estimate (6 dBi) -> link margin improves."
+  },
+  "cp_trial_1": {
+   "L_mm": 44.31,
+   "cut_mm": 6.1,
+   "xp_mm": 7.24,
+   "date": "2026-12-07",
+   "S11_dips_GHz": [
+    2.12,
+    2.205
+   ],
+   "S11_dips_dB": [
+    -10,
+    -15.7
+   ],
+   "S11_at_2p25_dB": -7,
+   "gain_RHCP_dBi": 6,
+   "gain_LHCP_dBi": 4,
+   "_diagnosis": "Run used the uncorrected L. Two modes split by ~85 MHz (3.9 %), CP centre ~2.16 GHz. Split about twice the ideal (~2 %, from Q~50 seen in the linear run) -> cut too large."
+  },
+  "cp_patch_override_mm": {
+   "L": 42.0,
+   "corner_cut": 4.4,
+   "probe_offset_from_centre": 7.24,
+   "_note": "Trial 2 values from scaling trial 1: L by 2.16/2.25 on effective length minus ~1 % for the smaller split; cut by sqrt(2/3.9).",
+   "_status": "FINAL (user decision 2026-12-07): AR 3.7 dB at boresight accepted; S11 at 2.25 GHz still to be confirmed"
+  },
+  "cp_trial_2": {
+   "L_mm": 42.0,
+   "cut_mm": 4.4,
+   "xp_mm": 7.24,
+   "date": "2026-12-07",
+   "AR_dB_theta0_2p25GHz": 3.7,
+   "AR_min_dB": 2.0,
+   "AR_min_theta_deg": 50,
+   "AR_lt_5dB_over_deg": [
+    -60,
+    60
+   ],
+   "_note": "Close to target. Worst-case CP-CP mismatch with 3.7 dB AR at both ends ~0.76 dB (vs 0.5 dB budget), covered by the extra ~2 dB gain seen in HFSS. S11/gain of this trial still to be checked; optional Lp sweep 41.6-42.4 mm suggested."
+  }
+ },
+ "step1_status": {
+  "_note": "Step 1 closed 2026-12-07 by user decision.",
+  "aoa_accuracy_source": "model (design/beacon_design.py Monte-Carlo): 0.25 deg boresight, 0.32 deg at 30 deg (1-sigma, with 1 deg phase-cal residual)",
+  "aoa_sigma_deg": 0.32,
+  "optional_followup": "Export array far fields with hfss/export_array_ff.py and run design/aoa_from_hfss.py to replace the model AoA number with HFSS-based calibration.",
+  "measured_element_gain_dBi": 8.3
+ },
+ "optical": {
+  "_note": "Step 2 inputs (LEO-LEO crosslink, no atmosphere). Typical small/medium laser terminal class. Edit and re-run optical/optical_link_budget.py.",
+  "wavelength_m": 1.55e-06,
+  "tx_power_w": 1.0,
+  "_note_tx": "EDFA booster, 30 dBm average optical power.",
+  "tx_aperture_m": 0.04,
+  "rx_aperture_m": 0.04,
+  "gaussian_truncation_ratio": 1.12,
+  "_note_trunc": "aperture radius / beam waist w0 = 1.12 maximises on-axis gain for a truncated Gaussian (Klein & Degnan).",
+  "tx_optics_loss_db": 1.0,
+  "rx_optics_loss_db": 1.5,
+  "rx_coupling_loss_db": 2.0,
+  "_note_rx": "fibre coupling / tracking split / filters.",
+  "rx_sensitivity_photons_per_bit": 150,
+  "_note_sens": "EDFA-preamplified OOK at BER 1e-9 with implementation loss (theory ~40 ppb; practical 100-300 ppb).",
+  "data_rates_bps": [
+   100000000.0,
+   500000000.0,
+   1000000000.0,
+   2500000000.0,
+   10000000000.0
+  ],
+  "required_margin_db": 3.0,
+  "static_pointing_bias_rad": 2e-06,
+  "acq_beacon": {
+   "_note": "Separate wide acquisition laser used during the spiral scan (comm beam is far too narrow to scan a degree-size cone).",
+   "power_w": 1.0,
+   "divergence_full_rad": 0.001,
+   "detector_sensitivity_w": 1e-11,
+   "_note_det": "InGaAs quad-cell / camera detection threshold ~10 pW at ~1 kHz bandwidth.",
+   "scan_overlap_factor": 0.8,
+   "dwell_time_per_spot_s": 0.001
+  },
+  "derived": {
+   "theta0_half_rad": 2.762929812075303e-05,
+   "G_tx_dBi": 100.2,
+   "G_rx_dBi": 98.18,
+   "prx_dBm_1000km": -34.71,
+   "prx_dBm_5000km": -48.69,
+   "best_rate_bps_1000km": 2500000000.0,
+   "best_rate_bps_5000km": 100000000.0,
+   "pointing_error_3dB_rad": 1.6237655620965602e-05,
+   "acq_mean_time_cold_s": 6.73,
+   "acq_mean_time_rf_s": 0.69
+  }
+ },
+ "rf_fallback": {
+  "_note": "S-band data link reusing the beacon antennas (step 1). Rx sums the 2x2 array coherently (+6 dB), Tx uses one CP patch.",
+  "modulation": "BPSK, rate-1/2 LDPC",
+  "required_ebn0_db": 2.5,
+  "implementation_loss_db": 2.0,
+  "required_margin_db": 3.0,
+  "rx_array_combining_gain_db": 6.0,
+  "derived": {
+   "rate_bps_1000km_boresight": 644894.4499475631,
+   "rate_bps_5000km_boresight": 25795.777997902373,
+   "rate_bps_5000km_fov_edge": 8157.3412489429675
+  }
+ },
+ "jitter": {
+  "_note": "Step 3 inputs: line-of-sight disturbance per axis (x and y independent) and the fine-pointing loop. Read by octave/jitter_model.m.",
+  "fs_hz": 2000,
+  "duration_s": 600,
+  "seed": 7,
+  "acs_lowfreq": {
+   "rms_rad": 2e-05,
+   "corner_hz": 0.5,
+   "_note": "attitude-control residual, first-order low-pass noise"
+  },
+  "solar_array_mode": {
+   "rms_rad": 1e-05,
+   "freq_hz": 0.8,
+   "zeta": 0.02
+  },
+  "reaction_wheels": {
+   "fundamental_hz": 50,
+   "speed_drift_hz": 8,
+   "drift_period_s": 300,
+   "harmonics": [
+    1,
+    2
+   ],
+   "rms_rad": [
+    3e-06,
+    1.5e-06
+   ],
+   "_note": "wheel imbalance lines; wheel speed slowly wanders +/- drift"
+  },
+  "broadband": {
+   "rms_rad": 1e-06,
+   "_note": "cryocooler / electronics, white up to fs/2"
+  },
+  "events": {
+   "mean_interval_s": 45,
+   "amp_rad_min": 3e-05,
+   "amp_rad_max": 0.0002,
+   "mode_hz": 60,
+   "decay_s": 0.3,
+   "_note": "thruster firing / momentum dump / mechanism shock: Poisson-timed decaying ringing of a 60 Hz panel mode, amplitude log-uniform between min and max. These are the fades the predictive handover must anticipate."
+  },
+  "fine_pointing": {
+   "bandwidth_hz": 150,
+   "zeta": 0.7,
+   "sensor_nea_rad": 5e-07,
+   "_note": "FSM tracking loop with quad-cell sensor; error rejection S(s)=s^2/(s^2+2 zeta wc s+wc^2)"
+  },
+  "sigma_window_s": 0.05,
+  "output_rate_hz": 20,
+  "derived": {
+   "open_loop_rms_rad": 2.27e-05,
+   "residual_rms_rad_per_axis": 1.58e-06,
+   "sigma_quiet_rad": 1.55e-06,
+   "sigma_event_peak_rad": 1.09e-05,
+   "outputs": [
+    "results/step3_jitter_20Hz.csv",
+    "results/step3_jitter_highrate_10s.csv",
+    "results/step3_summary.json"
+   ],
+   "_note": "written by hand from octave/jitter_model.m run (Octave cannot rewrite this JSON without mangling '_note' keys)"
+  }
+ },
+ "sim": {
+  "_note": "Step 4+ network simulation (Python). Time-stepped, dt = 10 ms, over the step-3 jitter trace.",
+  "dt_s": 0.01,
+  "duration_s": 600,
+  "seed": 1,
+  "range_start_m": 1500000.0,
+  "range_end_m": 4000000.0,
+  "_note_range": "linear range sweep over the run so the optical rate steps down (2.5 -> 1 -> 0.5 Gbps). Skyfield orbits can replace this later.",
+  "margin_meas_noise_db": 0.5,
+  "switch_delay_s": 0.05,
+  "arq_timeout_s": 0.05,
+  "buffer_limit_bytes": 2000000000.0,
+  "traffic": {
+   "telemetry": {
+    "size_bytes": 1000,
+    "interval_s": 0.1,
+    "deadline_s": 0.5,
+    "_note": "urgent telemetry/commands, periodic"
+   },
+   "bulk": {
+    "size_bytes": 1000000.0,
+    "mean_rate_bps": 200000000.0,
+    "deadline_s": 5.0,
+    "_note": "payload data chunks, Poisson arrivals"
+   }
+  },
+  "threshold_policy": {
+   "smoothing_s": 0.1,
+   "down_db": 1.0,
+   "down_count": 3,
+   "up_db": 2.5,
+   "up_hold_s": 0.5,
+   "_note": "classic fixed-threshold hybrid on a smoothed (RSSI-like, 100 ms) margin: leave optical if < down_db for down_count samples or if the link is lost; return when > up_db for up_hold_s"
+  },
+  "scenarios": {
+   "nominal": {
+    "event_scale": 1.0
+   },
+   "stressed": {
+    "event_scale": 2.0
+   },
+   "harsh": {
+    "event_scale": 3.0
+   },
+   "_note": "event_scale multiplies the jitter ABOVE the quiet baseline (sigma' = sigma_q + k (sigma - sigma_q)): k=2 means vibration events twice as strong, e.g. a noisier platform or a slower fine-pointing loop. harsh (k=3) added in step 5 to separate the hybrid controllers."
+  },
+  "latency_policy": {
+   "_note": "Step 5. E[delay] = queue wait + transmission + propagation + P(loss) x (mean re-acquisition + ARQ timeout). P(loss) from the step-2 fade formula with the fine-pointing sensor's residual sigma (smoothed) and the link-budget margin.",
+   "sigma_smoothing_s": 0.1,
+   "switch_hysteresis": 0.1,
+   "_note_switch": "single-link latency-aware switch: change link only if the normalised cost drops by more than this fraction",
+   "cost_weights": "each class's expected delay divided by its deadline"
+  },
+  "predictive_policy": {
+   "_note": "Step 6. Forecast the jitter sigma over the next horizon_s and act BEFORE a fade: (1) lower the laser data rate to buy margin (pick the highest rate whose fade probability over the horizon stays below p_target), (2) move telemetry to RF first (make-before-break) through the step-5 E[delay] router using the forecast sigma.",
+   "horizon_s": 0.5,
+   "p_target": 0.001,
+   "kalman": {
+    "_note": "1-state KF on excess jitter e = sigma - sigma_quiet, e[k+1] = a e[k] + w, a = exp(-dt/decay_s) (step-3 event decay). Forecast upper bound = quiet + e_hat + 2 sqrt(P).",
+    "process_noise_rad": 5e-07,
+    "meas_noise_rad": 1.5e-07,
+    "meas_noise_frac": 0.1,
+    "sensor_delay_steps": 1,
+    "_note_delay": "the controller sees the jitter one 10 ms step late (sensor + processing latency), so it cannot react inside the same sample"
+   },
+   "bus_schedule": {
+    "_note": "Thruster firings and momentum dumps are commanded by the spacecraft bus, so the bus can warn the terminal. scheduled_fraction of the step-3 events are announced lead_s ahead with +/- timing_uncertainty_s; the rest are surprises. Until it has seen events, the terminal assumes peak sigma = step-3 sigma_event_peak, then learns the largest it has seen.",
+    "scheduled_fraction": 0.75,
+    "lead_s": 2.0,
+    "timing_uncertainty_s": 0.2,
+    "pre_arm_s": 0.1,
+    "seed": 11
+   }
+  }
+ },
+ "acquisition_model": {
+  "_note": "Step 7. Monte-Carlo spiral-scan acquisition. The partner's true direction is offset from the scan centre by a 2-D Gaussian error (per-axis sigma): cold start = coarse attitude + ephemeris (cold_start_cone_3sigma / 3); RF-assisted = step-1 AoA error. The spiral starts at the centre (most likely spot) and covers radius rho after pi rho^2 / step^2 dwells. If the partner is outside the scan cone (k sigma), the scan restarts with the cone doubled.",
+  "offaxis_deg": 30.0,
+  "_note_offaxis": "AoA accuracy evaluated at the FOV edge (worst case, step 1)",
+  "uncalibrated_phase_error_deg": 8.0,
+  "lock_time_s": 0.1,
+  "_note_lock": "hand-over from the scan detector to the fine-pointing loop once the beacon spot is seen",
+  "k_sweep": [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   3.5,
+   4.0,
+   5.0,
+   6.0
+  ],
+  "mc_samples": 200000,
+  "seed": 5,
+  "detect_prob_per_pass": 0.9,
+  "_note_detect": "chance the partner actually sees the scan beam when it sweeps past (scintillation, residual jitter, detector threshold). If missed or outside the cone, the scan restarts with the cone grown by cone_growth.",
+  "cone_growth": 1.5,
+  "fuse_with_coarse_knowledge": true,
+  "_note_fuse": "the terminal combines the RF AoA with its coarse attitude/ephemeris knowledge (inverse-variance weighting), so a poor AoA can never make things worse",
+  "system_repeats": 10,
+  "derived": {
+   "_note": "written from results/step7_metrics.json (step 7 run 2026-12-08), at 2750 km",
+   "best_cone_k": 2.5,
+   "mean_acq_s": {
+    "Cold (no RF help)": 4.791,
+    "RF-assisted, uncalibrated AoA": 3.913,
+    "RF-assisted, calibrated AoA": 0.441
+   },
+   "p99_acq_s": {
+    "Cold (no RF help)": 32.78,
+    "RF-assisted, uncalibrated AoA": 26.74,
+    "RF-assisted, calibrated AoA": 2.48
+   },
+   "speed_up_mean": 10.9
+  }
+ }
+}
